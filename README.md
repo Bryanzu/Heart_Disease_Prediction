@@ -91,6 +91,44 @@ Possible next steps for this project include:
 - Creating a web app or API for predictions
 - Using explainability tools like SHAP to interpret results
 
+## Docker Setup
+
+This project was containerized for deployment using Docker. The Docker image sets up a Python environment, installs the required dependencies, and runs the FastAPI application on port 8000.
+
+### Build the Docker image
+
+```bash
+docker build -t heart-disease-api .
+```
+
+### Run the Docker container
+
+```bash
+docker run -d -p 8000:8000 --name heart-disease-api heart-disease-api
+```
+
+The API can then be accessed at:
+
+- http://localhost:8000
+- http://localhost:8000/docs
+
+## AWS EC2 Deployment
+
+The trained model and API were also deployed to an AWS EC2 instance so the service can be accessed remotely in the browser.
+
+### Live deployment
+
+- API Docs: http://54.227.162.102:8000/docs
+- Application URL: http://54.227.162.102:8000
+
+### Deployment summary
+
+- Created a Docker image for the FastAPI app
+- Exposed the app on port 8000
+- Launched the container on an AWS EC2 instance
+- Verified the API documentation endpoint was running successfully
+
 ## License
 
 This project is intended for educational and personal use.
+.................................................................................................................
